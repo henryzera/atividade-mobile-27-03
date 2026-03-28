@@ -19,12 +19,20 @@ export default function App() {
     setAvatarIndex((prev) => (prev === 0 ? 1 : 0));
   };
 
+  const showAlert = (titulo: string, mensagem: string) => {
+    if (Platform.OS === 'web') {
+      window.alert(`${titulo}\n\n${mensagem}`);
+    } else {
+      Alert.alert(titulo, mensagem);
+    }
+  };
+
   const handleSalvar = () => {
     if (!nome.trim()) {
-      Alert.alert('Atenção', 'Por favor, digite seu nome antes de salvar.');
+      showAlert('Atenção', 'Por favor, digite seu nome antes de salvar.');
       return;
     }
-    Alert.alert('Perfil Salvo', `Olá, ${nome}! Seu perfil foi salvo com sucesso.`);
+    showAlert('Perfil Salvo', `Olá, ${nome}! Seu perfil foi salvo com sucesso.`);
   };
 
   return (
